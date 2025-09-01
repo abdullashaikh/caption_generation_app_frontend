@@ -1,38 +1,254 @@
-.App {
-  text-align: center;
-}
-
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
-  }
-}
-
-.App-header {
-  background-color: #282c34;
+/* ---------- GLOBAL ---------- */
+.app-container {
+  padding: 20px;
+  font-family: "Segoe UI", Arial, sans-serif;
+  background: #f4f6f9;
   min-height: 100vh;
+  box-sizing: border-box;
+}
+
+.main-title {
+  text-align: center;
+  margin-bottom: 30px;
+  font-size: 26px;
+  font-weight: bold;
+  color: #222;
+}
+
+/* ---------- LAYOUT ---------- */
+.content {
+  display: flex;
+  gap: 20px;
+  align-items: flex-start;
+  justify-content: center;
+}
+
+.left-panel,
+.right-panel {
+  flex: 1;
+  background: #fff;
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+  min-height: 350px;
+  transition: all 0.3s ease;
+}
+
+.left-panel {
+  max-width: 400px;
+}
+
+
+/* ---------- UPLOAD SECTION ---------- */
+.upload-section {
   display: flex;
   flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  font-size: calc(10px + 2vmin);
+  gap: 15px;
+}
+
+.file-input,
+.dropdown,
+.generate-btn {
+  padding: 12px;
+  border-radius: 8px;
+  border: 1px solid #ddd;
+  font-size: 14px;
+  outline: none;
+  transition: all 0.2s;
+}
+
+.file-input:hover,
+.dropdown:hover {
+  border-color: #007bff;
+}
+
+.image-preview {
+  max-width: 60%;
+  border-radius: 12px;
+  margin-top: 10px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+}
+
+/* Larger preview image in right panel */
+.image-preview.large {
+  max-width: 100%;
+  margin-bottom: 15px;
+  border-radius: 12px;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.2);
+}
+
+/* ---------- BUTTON ---------- */
+.generate-btn {
+  background-color: #007bff;
   color: white;
+  cursor: pointer;
+  border: none;
+  font-weight: bold;
+  transition: background 0.3s ease, transform 0.1s ease;
 }
 
-.App-link {
-  color: #61dafb;
+.generate-btn:hover {
+  background-color: #0056b3;
 }
 
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
+.generate-btn:active {
+  transform: scale(0.97);
+}
+
+.generate-btn:disabled {
+  background-color: #ccc;
+  cursor: not-allowed;
+}
+
+
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* ---------- RESPONSIVE ---------- */
+@media (max-width: 900px) {
+  .content {
+    flex-direction: column;
   }
-  to {
-    transform: rotate(360deg);
+
+  .left-panel {
+    max-width: 100%;
   }
+
+  .right-panel {
+    margin-top: 20px;
+  }
+}
+
+
+/* ---------- RIGHT PANEL STYLING ---------- */
+.right-panel {
+  flex: 1;
+  background: linear-gradient(135deg, #fdfbfb, #ebedee);
+  border-radius: 16px;
+  padding: 30px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+  min-height: 400px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+/* subtle background pattern glow */
+.right-panel::before {
+  content: "";
+  position: absolute;
+  width: 200%;
+  height: 200%;
+  top: -50%;
+  left: -50%;
+  background: radial-gradient(circle at center, rgba(0,123,255,0.08) 0%, transparent 60%);
+  animation: pulseGlow 6s infinite alternate;
+  z-index: 0;
+}
+
+@keyframes pulseGlow {
+  0% { transform: scale(1); opacity: 0.6; }
+  100% { transform: scale(1.2); opacity: 0.3; }
+}
+
+/* Ensure content stays above glow */
+.right-panel > * {
+  z-index: 1;
+}
+
+/* Illustration */
+.illustration-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100%;
+}
+
+.illustration-image {
+  max-width: 850px;
+  max-height: 500px;
+  border-radius: 12px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+  transition: transform 0.4s ease;
+}
+
+.illustration-image:hover {
+  transform: scale(1.05);
+}
+
+/* Loading section */
+.loading-section {
+  text-align: center;
+  font-size: 18px;
+  font-weight: 500;
+  color: #333;
+  animation: fadeIn 0.6s ease;
+}
+
+.loading-section p {
+  margin-top: 15px;
+  animation: blink 1.5s infinite;
+}
+
+@keyframes blink {
+  0%, 100% { opacity: 0.6; }
+  50% { opacity: 1; }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Loader */
+.loader {
+  border: 6px solid #e0e0e0;
+  border-top: 6px solid #007bff;
+  border-radius: 50%;
+  width: 60px;
+  height: 60px;
+  animation: spin 1s linear infinite;
+  margin: 0 auto;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* Captions list inside right panel */
+.captions-section {
+  width: 100%;
+  max-width: 900px;
+  margin-top: 10px;
+}
+
+.captions-section h2 {
+  text-align: center;
+  margin-bottom: 20px;
+  font-size: 20px;
+  color: #222;
+}
+
+.caption-item {
+  padding: 14px 16px;
+  background: #fff;
+  margin-bottom: 12px;
+  border-radius: 10px;
+  box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+  font-size: 15px;
+  line-height: 1.5;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.caption-item:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 5px 15px rgba(0,0,0,0.12);
 }
